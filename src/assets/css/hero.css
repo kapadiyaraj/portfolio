@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Hero Section Base Styles (Mobile First)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-color: #0f172a; /* Premium Dark Background */
+  color: #ffffff;
+  padding: 2rem 1rem 3rem 1rem;
+  overflow: hidden;
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 80px auto 0 auto; /* Spacing below your fixed header navbar */
+  position: relative;
+  z-index: 2;
+}
+
+/* Base Flex Grid Setup (Stacked layout on mobile devices) */
+.hero-row {
+  display: flex;
+  flex-direction: column-reverse; /* Shows Image on top, text below for mobile */
+  gap: 2.5rem;
+  width: 100%;
+  align-items: center;
+}
+
+.hero-content {
+  width: 100%;
+  text-align: center;
+}
+
+.hero-image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Desktop Responsive Layout Switch (768px and up)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .hero-row {
+    flex-direction: row; /* Converts back to traditional horizontal alignment */
+    justify-content: space-between;
+  }
+
+  .hero-content {
+    width: 58%;
+    text-align: left;
+  }
+
+  .hero-image-container {
+    width: 38%;
+    justify-content: flex-end;
+  }
+}
+
+/* ==========================================================================
+   Typography & Component Styling
+   ========================================================================== */
+
+/* Badge Styles */
+.badge-wrapper {
+  margin-bottom: 1.25rem;
+}
+
+.opportunity-badge {
+  display: inline-block;
+  background-color: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Headings */
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 3.75rem); /* Dynamic fluid typography */
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.highlight-text {
+  color: #22c55e; /* Vibrant Theme Green */
+}
+
+.hero-subtitle {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  color: #94a3b8; /* Subtle text contrast tint */
+}
+
+/* Paragraph Text Blocks */
+.hero-description {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #94a3b8;
+  max-width: 540px;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 767px) {
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.hero-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 767px) {
+  .hero-btn-group {
+    justify-content: center;
+  }
+}
+
+.btn-primary, .btn-outline {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  font-weight: 500;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: #22c55e;
+  color: #ffffff;
+  border: 1px solid #22c55e;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #f8fafc;
+  border: 1px solid #475569;
+}
+
+.btn-outline:hover {
+  background-color: rgba(248, 250, 252, 0.08);
+  border-color: #f8fafc;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Profile Image Box
+   ========================================================================== */
+.hero-image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Decorative Ambient Background Orbs
+   ========================================================================== */
+.hero-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(50px);
+  pointer-events: none;
+  opacity: 0.25;
+}
+
+.hero-orb-1 {
+  width: 300px;
+  height: 300px;
+  top: -5%;
+  left: -5%;
+  background: rgba(34, 197, 94, 0.3);
+}
+
+.hero-orb-2 {
+  width: 250px;
+  height: 250px;
+  bottom: 10%;
+  right: -5%;
+  background: rgba(6, 182, 212, 0.25);
+}
